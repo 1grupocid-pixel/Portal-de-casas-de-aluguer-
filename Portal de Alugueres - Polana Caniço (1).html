@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alugueres Polana Caniço - Encontre a sua Casa</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#16a34a',
+                            600: '#15803d',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                        },
+                        navy: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.92) 0%, rgba(22, 101, 52, 0.85) 100%), url('https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Top Navigation -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center space-x-3">
+                <div class="bg-brand-600 text-white p-2 rounded-xl shadow">
+                    <i class="fa-solid fa-house-chimney text-lg"></i>
+                </div>
+                <div>
+                    <span class="text-lg font-bold tracking-tight text-slate-900 leading-none block">Alugueres Caniço</span>
+                    <span class="text-[10px] uppercase font-semibold tracking-wider text-brand-600">Polana Caniço • Maputo</span>
+                </div>
+            </a>
+            <div class="flex items-center gap-3">
+                <a href="#solicitacao-section" class="hidden sm:inline-flex items-center gap-2 text-xs font-semibold text-slate-700 hover:text-brand-600 transition">
+                    <i class="fa-solid fa-pen-to-square"></i> Deixar Pedido
+                </a>
+                <button onclick="scrollToCatalog()" class="bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg shadow transition duration-150">
+                    <i class="fa-solid fa-magnifying-glass mr-1"></i> Ver Casas
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient text-white py-16 md:py-24 px-4 sm:px-6 lg:px-8 flex items-center justify-center relative">
+        <div class="max-w-4xl mx-auto text-center">
+            <span class="bg-brand-500/20 text-brand-300 border border-brand-500/30 text-xs uppercase tracking-widest font-bold px-3 py-1 rounded-full inline-block mb-4">
+                O seu portal de habitação na Polana Caniço
+            </span>
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4 leading-tight">
+                Encontre a sua próxima casa no quintal na <span class="text-emerald-400">Polana Caniço</span>
+            </h1>
+            <p class="text-sm sm:text-lg text-slate-300 mb-8 max-w-2xl mx-auto font-light">
+                Consulte quartos, dependências, anexos e apartamentos disponíveis diretamente com os proprietários locais sem intermediários.
+            </p>
+
+            <!-- Quick Search Bar -->
+            <div class="bg-white p-3 sm:p-4 rounded-2xl shadow-2xl text-slate-800 max-w-3xl mx-auto">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase text-slate-400 text-left mb-1 pl-1">Tipo de Casa</label>
+                        <select id="hero-tipo" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-medium focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                            <option value="">Qualquer Tipo</option>
+                            <option value="Quarto / Tipo 0">Quarto / Tipo 0</option>
+                            <option value="Tipo 1">Tipo 1 (Quarto e Sala)</option>
+                            <option value="Tipo 2">Tipo 2</option>
+                            <option value="Dependência">Dependência</option>
+                            <option value="Anexo">Anexo</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase text-slate-400 text-left mb-1 pl-1">Bairro / Zona</label>
+                        <select id="hero-bairro" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-medium focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                            <option value="">Todos os Bairros</option>
+                            <option value="Polana Caniço A">Polana Caniço A</option>
+                            <option value="Polana Caniço B">Polana Caniço B</option>
+                        </select>
+                    </div>
+                    <div class="flex items-end">
+                        <button onclick="triggerHeroSearch()" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-2.5 px-4 rounded-xl text-sm transition shadow flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-magnifying-glass"></i> Pesquisar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-1 w-full" id="catalog-section">
+
+        <!-- Filters Section -->
+        <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm mb-8">
+            <div class="flex items-center justify-between mb-4 border-b pb-3">
+                <h3 class="text-sm font-bold text-slate-800 uppercase tracking-wider flex items-center gap-2">
+                    <i class="fa-solid fa-filter text-brand-600"></i> Filtros de Pesquisa
+                </h3>
+                <button onclick="clearAllFilters()" class="text-xs text-brand-600 font-semibold hover:underline">
+                    Limpar Filtros
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Search term -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Pesquisar por Quarteirão ou Palavra-Chave</label>
+                    <div class="relative">
+                        <input type="text" id="filter-search" oninput="applyCatalogFilters()" placeholder="Ex: Q. 12, dependência..." class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-3 py-2 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                        <i class="fa-solid fa-search absolute left-3 top-3 text-slate-400 text-xs"></i>
+                    </div>
+                </div>
+
+                <!-- Bairro -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Bairro</label>
+                    <select id="filter-bairro" onchange="applyCatalogFilters()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                        <option value="">Todos os Bairros</option>
+                        <option value="Polana Caniço A">Polana Caniço A</option>
+                        <option value="Polana Caniço B">Polana Caniço B</option>
+                    </select>
+                </div>
+
+                <!-- Tipo -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Tipo de Casa</label>
+                    <select id="filter-tipo" onchange="applyCatalogFilters()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                        <option value="">Todos os Tipos</option>
+                        <option value="Quarto / Tipo 0">Quarto / Tipo 0</option>
+                        <option value="Tipo 1">Tipo 1</option>
+                        <option value="Tipo 2">Tipo 2</option>
+                        <option value="Dependência">Dependência</option>
+                        <option value="Anexo">Anexo</option>
+                    </select>
+                </div>
+
+                <!-- Faixa de Preço -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Preço Máximo (MT / Mês)</label>
+                    <select id="filter-preco" onchange="applyCatalogFilters()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                        <option value="">Qualquer Valor</option>
+                        <option value="3500">Até 3.500 MT</option>
+                        <option value="6000">Até 6.000 MT</option>
+                        <option value="10000">Até 10.000 MT</option>
+                        <option value="15000">Até 15.000 MT</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- Listing Header -->
+        <div class="flex flex-wrap items-center justify-between mb-6 gap-2">
+            <div>
+                <h2 class="text-xl font-bold text-slate-900">Casas Disponíveis para Aluguer</h2>
+                <p class="text-xs text-slate-500" id="results-count">A carregar imóveis...</p>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="text-xs text-slate-500 font-medium">Ordenar por:</span>
+                <select id="sort-order" onchange="applyCatalogFilters()" class="bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-medium focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                    <option value="recents">Mais Recentes</option>
+                    <option value="price-asc">Menor Preço</option>
+                    <option value="price-desc">Maior Preço</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Property Grid -->
+        <div id="property-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Dynamic Cards Loaded Here -->
+        </div>
+
+        <!-- Empty Results -->
+        <div id="no-results" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200 p-8">
+            <div class="w-16 h-16 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
+                <i class="fa-solid fa-house-circle-xmark"></i>
+            </div>
+            <h3 class="text-base font-bold text-slate-800">Nenhuma casa encontrada com estes filtros</h3>
+            <p class="text-xs text-slate-500 mt-1 max-w-md mx-auto">Tente alterar os termos de pesquisa ou deixe o seu pedido no formulário abaixo para ser notificado assim que surgirem novas opções.</p>
+            <button onclick="clearAllFilters()" class="mt-4 px-4 py-2 bg-slate-800 text-white rounded-xl text-xs font-bold hover:bg-slate-700 transition">
+                Limpar Todos os Filtros
+            </button>
+        </div>
+
+        <!-- Form "Procuro Casa" -->
+        <section id="solicitacao-section" class="mt-16 bg-gradient-to-br from-navy-900 to-slate-900 text-white rounded-2xl p-6 sm:p-10 shadow-xl">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-5">
+                    <span class="bg-emerald-500/20 text-emerald-400 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider border border-emerald-500/30">Não encontrou o que procura?</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mt-3 leading-snug">Deixe o seu pedido de casa e nós avisamos!</h2>
+                    <p class="text-slate-300 text-xs sm:text-sm mt-3 leading-relaxed font-light">
+                        Registe o tipo de casa e o orçamento disponível em Meticais. A nossa equipa de apoio comunitário entrará em contacto assim que um morador da Polana Caniço cadastrar uma casa com o seu perfil.
+                    </p>
+                    <div class="mt-6 flex items-center gap-4 text-xs text-slate-400">
+                        <div class="flex items-center gap-1.5">
+                            <i class="fa-solid fa-check text-emerald-400"></i> Gratuito
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <i class="fa-solid fa-check text-emerald-400"></i> Directo com Proprietário
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 bg-white text-slate-800 p-6 rounded-xl shadow-lg">
+                    <form onsubmit="handleRequestSubmit(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Seu Nome Completo <span class="text-red-500">*</span></label>
+                                <input type="text" id="req-nome" required placeholder="Ex: Abel Macamo" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Contacto Telefónico <span class="text-red-500">*</span></label>
+                                <input type="tel" id="req-contacto" required placeholder="Ex: 84 / 82 / 86..." class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Tipo de Casa Desejado</label>
+                                <select id="req-tipo" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                                    <option value="Quarto / Tipo 0">Quarto / Tipo 0</option>
+                                    <option value="Tipo 1">Tipo 1</option>
+                                    <option value="Tipo 2">Tipo 2</option>
+                                    <option value="Dependência">Dependência</option>
+                                    <option value="Anexo">Anexo</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Orçamento Máximo (MT / Mês)</label>
+                                <input type="number" id="req-orcamento" placeholder="Ex: 5000" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Preferência de Localização / Detalhes</label>
+                            <textarea id="req-detalhes" rows="2" placeholder="Ex: Prefiro no Quarteirão 12 perto da paragem de chapa..." class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-3 px-4 rounded-lg text-sm shadow transition">
+                            Submeter Pedido de Procura
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal Detalhes da Casa & Contacto Direto -->
+    <div id="details-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-xl w-full overflow-hidden flex flex-col transform transition-all max-h-[90vh]">
+            
+            <!-- Modal Header / Image Banner -->
+            <div class="relative h-48 bg-slate-800 text-white">
+                <img id="modal-img" src="" alt="Casa em aluguer" class="w-full h-full object-cover">
+                <button onclick="closeDetailsModal()" class="absolute top-3 right-3 bg-black/60 hover:bg-black text-white w-8 h-8 rounded-full flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div class="absolute bottom-3 left-3 bg-black/70 backdrop-blur-sm px-3 py-1 rounded-lg text-xs font-semibold text-emerald-300 border border-emerald-500/30">
+                    <span id="modal-disponibilidade">Disponível para Entrada Imediata</span>
+                </div>
+            </div>
+
+            <!-- Modal Content -->
+            <div class="p-6 overflow-y-auto space-y-5">
+                <div class="flex items-start justify-between gap-2 border-b pb-4">
+                    <div>
+                        <span id="modal-bairro" class="text-xs font-bold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded border border-brand-200"></span>
+                        <h3 id="modal-tipo" class="text-xl font-extrabold text-slate-900 mt-1"></h3>
+                        <p class="text-xs text-slate-500 mt-0.5" id="modal-localizacao"></p>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-xs text-slate-400 font-medium block">Renda Mensal</span>
+                        <span id="modal-preco" class="text-xl font-black text-emerald-600"></span>
+                    </div>
+                </div>
+
+                <!-- Informações do Proprietário e Encarregado -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+                    <h4 class="text-xs font-bold uppercase text-slate-400 tracking-wider">Informações do Contacto Local</h4>
+                    <div class="grid grid-cols-2 gap-3 text-xs">
+                        <div>
+                            <span class="text-slate-500 block">Proprietário do Quintal:</span>
+                            <span id="modal-proprietario" class="font-bold text-slate-800"></span>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block">Atendimento / Responsável:</span>
+                            <span id="modal-responsabel" class="font-bold text-slate-800"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detalhes do Imóvel / Regras -->
+                <div class="space-y-2 text-xs text-slate-600">
+                    <h4 class="font-bold text-slate-800 uppercase tracking-wider text-[11px]">Características do Quintal:</h4>
+                    <ul class="grid grid-cols-2 gap-2 list-disc pl-4" id="modal-caracteristicas">
+                        <li>Água potável disponível</li>
+                        <li>Energia Credelec independente</li>
+                        <li>Quintal vedado e seguro</li>
+                        <li>Acesso fácil a transporte público</li>
+                    </ul>
+                </div>
+
+                <!-- Botões de Ação Directa -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                    <a id="btn-call" href="#" class="w-full bg-slate-800 hover:bg-slate-900 text-white font-bold py-3 px-4 rounded-xl text-xs flex items-center justify-center gap-2 shadow transition">
+                        <i class="fa-solid fa-phone text-emerald-400 text-sm"></i> Ligar para Atendimento
+                    </a>
+                    <a id="btn-whatsapp" href="#" target="_blank" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-xl text-xs flex items-center justify-center gap-2 shadow transition">
+                        <i class="fa-brands fa-whatsapp text-sm"></i> Contactar via WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="portal-toast" class="fixed bottom-5 right-5 bg-navy-900 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 transform translate-y-20 opacity-0 transition-all duration-300 z-50">
+        <i class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
+        <span id="portal-toast-msg" class="text-xs font-medium">Pedido enviado com sucesso!</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-navy-900 text-slate-400 text-xs py-8 border-t border-slate-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center space-x-2">
+                <i class="fa-solid fa-house-chimney text-brand-500 text-base"></i>
+                <span class="text-white font-bold">Portal de Alugueres Polana Caniço</span>
+            </div>
+            <p>Serviço comunitário de habitação • Maputo, Moçambique</p>
+        </div>
+    </footer>
+
+    <script>
+        // Imagens de exemplo para simulação realista
+        const houseImages = [
+            'https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=600&q=80',
+            'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=600&q=80',
+            'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=600&q=80',
+            'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80',
+            'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=600&q=80'
+        ];
+
+        // Tabela estimada de preços em Meticais (MT) baseada no tipo de casa na Polana Caniço
+        const priceEstimates = {
+            'Quarto / Tipo 0': 2500,
+            'Tipo 1': 4500,
+            'Tipo 2': 8500,
+            'Tipo 3': 13000,
+            'Dependência': 3500,
+            'Anexo': 3000,
+            'Outro': 4000
+        };
+
+        // Dados Padrão Demonstrativos com Preços em Meticais (MT)
+        const mockListings = [
+            {
+                id: "p1",
+                bairro: "Polana Caniço A",
+                quarteirao: "12",
+                numeroCasa: "104",
+                proprietario: "Mateus Armando Mabunda",
+                responsabel: "Mateus Mabunda",
+                contacto: "841234567",
+                tipoCasa: "Quarto / Tipo 0",
+                precoMT: 2500,
+                numCasas: 2,
+                img: houseImages[0]
+            },
+            {
+                id: "p2",
+                bairro: "Polana Caniço A",
+                quarteirao: "08",
+                numeroCasa: "45B",
+                proprietario: "Amina Abdul Langa",
+                responsabel: "Sérgio Langa (Filho)",
+                contacto: "829876543",
+                tipoCasa: "Tipo 1",
+                precoMT: 5000,
+                numCasas: 1,
+                img: houseImages[1]
+            },
+            {
+                id: "p3",
+                bairro: "Polana Caniço B",
+                quarteirao: "15",
+                numeroCasa: "210",
+                proprietario: "Francisco Tembe",
+                responsabel: "Francisco Tembe",
+                contacto: "865554433",
+                tipoCasa: "Dependência",
+                precoMT: 3800,
+                numCasas: 3,
+                img: houseImages[2]
+            },
+            {
+                id: "p4",
+                bairro: "Polana Caniço B",
+                quarteirao: "12",
+                numeroCasa: "88",
+                proprietario: "Maria da Conceição Sitoe",
+                responsabel: "Zaida Sitoe",
+                contacto: "871122334",
+                tipoCasa: "Tipo 2",
+                precoMT: 8500,
+                numCasas: 1,
+                img: houseImages[3]
+            }
+        ];
+
+        let allProperties = [];
+
+        window.onload = function() {
+            loadPropertiesFromStorage();
+            renderCatalog(allProperties);
+        };
+
+        // Carrega dados da base do outro ficheiro se disponível no LocalStorage
+        function loadPropertiesFromStorage() {
+            const storedDB = localStorage.getItem('polana_canico_alugueres');
+            let dbData = [];
+
+            if (storedDB) {
+                try {
+                    dbData = JSON.parse(storedDB);
+                } catch (e) {
+                    dbData = [];
+                }
+            }
+
+            if (dbData.length > 0) {
+                // Transforma registros da base de dados em anúncios com preços e imagens
+                allProperties = dbData.map((item, index) => ({
+                    id: item.id || `stored_${index}`,
+                    bairro: item.bairro || 'Polana Caniço A',
+                    quarteirao: item.quarteirao || '1',
+                    numeroCasa: item.numeroCasa || 'S/N',
+                    proprietario: item.proprietario || 'Proprietário Local',
+                    responsabel: item.responsabel || item.proprietario || 'Responsável',
+                    contacto: item.contacto || '840000000',
+                    tipoCasa: item.tipoCasa || 'Quarto / Tipo 0',
+                    precoMT: priceEstimates[item.tipoCasa] || 3500,
+                    numCasas: item.numCasas || 1,
+                    img: houseImages[index % houseImages.length]
+                }));
+            } else {
+                allProperties = mockListings;
+            }
+        }
+
+        function renderCatalog(items) {
+            const grid = document.getElementById('property-grid');
+            const noResults = document.getElementById('no-results');
+            const countLabel = document.getElementById('results-count');
+
+            grid.innerHTML = '';
+            countLabel.innerText = `A mostrar ${items.length} opções disponíveis`;
+
+            if (items.length === 0) {
+                noResults.classList.remove('hidden');
+                return;
+            } else {
+                noResults.classList.add('hidden');
+            }
+
+            items.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md transition-all duration-200 overflow-hidden flex flex-col group';
+                card.innerHTML = `
+                    <div class="relative h-48 overflow-hidden bg-slate-100">
+                        <img src="${item.img}" alt="${item.tipoCasa}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                        <span class="absolute top-3 left-3 bg-slate-900/80 backdrop-blur-sm text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">
+                            ${escapeHtml(item.bairro)}
+                        </span>
+                        <span class="absolute bottom-3 right-3 bg-emerald-600 text-white font-extrabold text-xs px-2.5 py-1 rounded-lg shadow">
+                            ${item.precoMT.toLocaleString('pt-MZ')} MT / mês
+                        </span>
+                    </div>
+
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="text-xs text-slate-500 font-medium mb-1">
+                                Quarteirão ${escapeHtml(item.quarteirao)} • Casa Nº ${escapeHtml(item.numeroCasa)}
+                            </div>
+                            <h3 class="text-base font-bold text-slate-900 group-hover:text-brand-600 transition">
+                                ${escapeHtml(item.tipoCasa)}
+                            </h3>
+                            <p class="text-xs text-slate-500 mt-2 line-clamp-2">
+                                Atendimento: <strong class="text-slate-700">${escapeHtml(item.responsabel)}</strong>
+                            </p>
+                        </div>
+
+                        <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
+                            <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">
+                                <i class="fa-solid fa-circle text-[8px] mr-1"></i> Entrada Direta
+                            </span>
+                            <button onclick="openDetailsModal('${item.id}')" class="bg-slate-900 hover:bg-brand-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition flex items-center gap-1.5">
+                                Details & Contact <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Filtros e Ordenação
+        function applyCatalogFilters() {
+            const search = document.getElementById('filter-search').value.toLowerCase().trim();
+            const bairro = document.getElementById('filter-bairro').value;
+            const tipo = document.getElementById('filter-tipo').value;
+            const maxPreco = document.getElementById('filter-preco').value;
+            const sort = document.getElementById('sort-order').value;
+
+            let filtered = allProperties.filter(p => {
+                const matchSearch = 
+                    p.quarteirao.toLowerCase().includes(search) ||
+                    p.tipoCasa.toLowerCase().includes(search) ||
+                    p.proprietario.toLowerCase().includes(search);
+
+                const matchBairro = bairro === "" || p.bairro === bairro;
+                const matchTipo = tipo === "" || p.tipoCasa === tipo;
+                const matchPreco = maxPreco === "" || p.precoMT <= Number(maxPreco);
+
+                return matchSearch && matchBairro && matchTipo && matchPreco;
+            });
+
+            // Ordenação
+            if (sort === 'price-asc') {
+                filtered.sort((a, b) => a.precoMT - b.precoMT);
+            } else if (sort === 'price-desc') {
+                filtered.sort((a, b) => b.precoMT - a.precoMT);
+            }
+
+            renderCatalog(filtered);
+        }
+
+        function triggerHeroSearch() {
+            const heroTipo = document.getElementById('hero-tipo').value;
+            const heroBairro = document.getElementById('hero-bairro').value;
+
+            document.getElementById('filter-tipo').value = heroTipo;
+            document.getElementById('filter-bairro').value = heroBairro;
+
+            applyCatalogFilters();
+            scrollToCatalog();
+        }
+
+        function clearAllFilters() {
+            document.getElementById('filter-search').value = "";
+            document.getElementById('filter-bairro').value = "";
+            document.getElementById('filter-tipo').value = "";
+            document.getElementById('filter-preco').value = "";
+            document.getElementById('hero-tipo').value = "";
+            document.getElementById('hero-bairro').value = "";
+            applyCatalogFilters();
+        }
+
+        function scrollToCatalog() {
+            document.getElementById('catalog-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Modal Detalhes
+        function openDetailsModal(id) {
+            const item = allProperties.find(p => p.id === id);
+            if (!item) return;
+
+            document.getElementById('modal-img').src = item.img;
+            document.getElementById('modal-bairro').innerText = item.bairro;
+            document.getElementById('modal-tipo').innerText = item.tipoCasa;
+            document.getElementById('modal-localizacao').innerText = `Quarteirão ${item.quarteirao} • Casa Nº ${item.numeroCasa}`;
+            document.getElementById('modal-preco').innerText = `${item.precoMT.toLocaleString('pt-MZ')} MT`;
+            document.getElementById('modal-proprietario').innerText = item.proprietario;
+            document.getElementById('modal-responsabel').innerText = item.responsabel;
+
+            // Configurar Botão de Ligação
+            document.getElementById('btn-call').href = `tel:${item.contacto}`;
+
+            // Configurar Botão de WhatsApp com mensagem personalizada
+            const rawPhone = item.contacto.replace(/\D/g, '');
+            const formattedPhone = rawPhone.startsWith('258') ? rawPhone : `258${rawPhone}`;
+            const msg = encodeURIComponent(`Olá! Vi o anúncio da casa (${item.tipoCasa}) no Quarteirão ${item.quarteirao} (Casa Nº ${item.numeroCasa}) na Polana Caniço e gostaria de agendar uma visita.`);
+            document.getElementById('btn-whatsapp').href = `https://wa.me/${formattedPhone}?text=${msg}`;
+
+            document.getElementById('details-modal').classList.remove('hidden');
+        }
+
+        function closeDetailsModal() {
+            document.getElementById('details-modal').classList.add('hidden');
+        }
+
+        // Submissão do Formulário Procuro Casa
+        function handleRequestSubmit(e) {
+            e.preventDefault();
+            const nome = document.getElementById('req-nome').value;
+            showToast(`Obrigado ${nome}! O seu pedido de casa foi registado.`, 'success');
+            e.target.reset();
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('portal-toast');
+            document.getElementById('portal-toast-msg').innerText = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3500);
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+    </script>
+</body>
+</html>
